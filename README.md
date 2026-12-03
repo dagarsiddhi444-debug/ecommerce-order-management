@@ -72,13 +72,22 @@ ShopNest is a complete MERN stack e-commerce application built for the **Full St
 
 ## Screens
 
-The app includes a responsive storefront, product pages, cart/checkout, order tracking, profile settings and a full admin console. Add screenshots here after deployment if you want to use them in your submission:
+The app includes a responsive storefront, product pages, cart/checkout, order tracking, profile settings and a full admin console.
+
+A complete capstone report with screenshots and documentation is included:
+
+- [ShopNest Project Report (PDF)](docs/ShopNest-Project-Report.pdf)
+- Source screenshots: `docs/screenshots/`
+- Editable report source: `docs/report.html`
+
+Captured screens:
 
 ```text
-docs/screenshots/home.png
-docs/screenshots/shop.png
-docs/screenshots/product.png
-docs/screenshots/admin-dashboard.png
+docs/screenshots/01-home.jpg
+docs/screenshots/02-shop.jpg
+docs/screenshots/03-product-detail.jpg
+...
+docs/screenshots/15-admin-reviews.jpg
 ```
 
 ---

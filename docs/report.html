@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ShopNest — Capstone Project Report</title>
+<style>
+  :root {
+    --ink: #17212b;
+    --brand: #0f766e;
+    --brand-light: #14b8a6;
+    --deep: #042f2e;
+    --sand: #f7f4ef;
+    --muted: #64748b;
+    --line: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 16mm 16mm 14mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; margin: 0; }
+
+  .eyebrow {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .folio {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    bottom: 7mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #94a3b8;
+    border-top: 0.4pt solid var(--line);
+    padding-top: 3mm;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    padding: 0;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(20, 184, 166, 0.32), transparent 42%),
+      radial-gradient(circle at 8% 92%, rgba(20, 184, 166, 0.18), transparent 46%),
+      linear-gradient(158deg, #042f2e 0%, #0b4f49 58%, #0f766e 100%);
+    color: #f7f4ef;
+  }
+  .cover-inner {
+    padding: 20mm 18mm 16mm;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .mark {
+    width: 17mm;
+    height: 17mm;
+    border-radius: 5mm;
+    background: #f7f4ef;
+    color: var(--deep);
+    font-family: Georgia, serif;
+    font-size: 26pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  }
+  .cover .eyebrow { color: #99f6e4; margin-top: 12mm; }
+  .cover h1 {
+    font-size: 58pt;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    margin-top: 4mm;
+  }
+  .cover .subtitle {
+    font-family: Georgia, serif;
+    font-size: 19pt;
+    color: #ccfbf1;
+    margin-top: 3mm;
+    line-height: 1.3;
+  }
+  .cover .lede {
+    margin-top: 8mm;
+    max-width: 128mm;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #d7ece8;
+  }
+  .cover .rule {
+    height: 0.5pt;
+    background: rgba(204, 251, 241, 0.35);
+    margin: 11mm 0 8mm;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm 10mm;
+    font-size: 9pt;
+  }
+  .meta .label {
+    font-size: 7pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #99f6e4;
+    margin-bottom: 1mm;
+  }
+  .meta .value { color: #f7f4ef; line-height: 1.45; }
+  .meta a { color: #f7f4ef; text-decoration: none; }
+  .cover .spacer { flex: 1; }
+  .credential-box {
+    background: rgba(4, 47, 46, 0.55);
+    border: 0.5pt solid rgba(153, 246, 228, 0.35);
+    border-radius: 3mm;
+    padding: 5mm 6mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    font-size: 8.5pt;
+  }
+  .credential-box .role {
+    font-size: 6.8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #99f6e4;
+    margin-bottom: 1mm;
+  }
+  .credential-box .cred { font-family: Consolas, monospace; font-size: 8.3pt; }
+  .cover-footer {
+    margin-top: 7mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #a7c9c4;
+  }
+
+  /* ---------- Content ---------- */
+  .page-head { margin-bottom: 7mm; }
+  .page-head h2 {
+    font-size: 24pt;
+    font-weight: 600;
+    margin-top: 2mm;
+    letter-spacing: -0.01em;
+  }
+  .page-head .desc {
+    margin-top: 2.5mm;
+    font-size: 9.6pt;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 165mm;
+  }
+
+  p { margin: 0; }
+  .body-text { font-size: 9.8pt; line-height: 1.65; color: #334155; }
+  .body-text + .body-text { margin-top: 3.5mm; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+
+  .stat-card {
+    border: 0.5pt solid var(--line);
+    border-radius: 3mm;
+    padding: 4mm 5mm;
+    background: var(--sand);
+  }
+  .stat-card .num {
+    font-family: Georgia, serif;
+    font-size: 22pt;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .stat-card .cap {
+    margin-top: 1.5mm;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .panel {
+    border: 0.5pt solid var(--line);
+    border-radius: 3mm;
+    padding: 5mm 5.5mm;
+    background: #fff;
+  }
+  .panel h3 { font-size: 12pt; margin-bottom: 2.5mm; }
+  .panel ul { margin: 0; padding-left: 4mm; }
+  .panel li { font-size: 9pt; line-height: 1.6; color: #334155; margin-bottom: 1.2mm; }
+
+  .tag {
+    display: inline-block;
+    font-size: 7.3pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--brand);
+    background: #f0fdfa;
+    border: 0.4pt solid #99f6e4;
+    border-radius: 99px;
+    padding: 0.8mm 2.4mm;
+    margin: 0 1mm 1mm 0;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    font-size: 7.3pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 0.7pt solid var(--ink);
+    padding: 2.2mm 2mm;
+  }
+  td {
+    font-size: 8.6pt;
+    line-height: 1.45;
+    padding: 2.3mm 2mm;
+    border-bottom: 0.4pt solid var(--line);
+    vertical-align: top;
+  }
+  td.strong { font-weight: 600; color: var(--ink); }
+  .check { color: var(--brand); font-weight: 700; }
+
+  /* ---------- Screenshot pages ---------- */
+  .shot-page .page-head { margin-bottom: 4mm; }
+  .shot-page { display: flex; flex-direction: column; justify-content: center; }
+  .shot-page .page-head { flex: none; margin-bottom: 6mm; }
+  .shot-frame { margin-top: 0; }
+  .shot-notes { margin-bottom: 0; }
+  .shot-frame {
+    border: 0.5pt solid #dbe4ea;
+    border-radius: 3mm;
+    overflow: hidden;
+    background: #f8fafc;
+    box-shadow: 0 6px 18px rgba(23, 33, 43, 0.08);
+  }
+  .shot-frame img { display: block; width: 100%; height: auto; }
+  .shot-notes {
+    margin-top: 4mm;
+    display: flex;
+    gap: 3mm;
+    flex-wrap: wrap;
+  }
+  .note {
+    flex: 1 1 30%;
+    border-left: 1.4pt solid var(--brand-light);
+    padding: 0.5mm 0 0.5mm 3mm;
+    font-size: 8pt;
+    line-height: 1.45;
+    color: #475569;
+  }
+  .note b { display: block; color: var(--ink); font-size: 7.2pt; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8mm; }
+
+  /* ---------- Architecture ---------- */
+  .arch {
+    display: grid;
+    grid-template-columns: 1fr 12mm 1fr 12mm 1fr;
+    align-items: center;
+    margin-top: 2mm;
+  }
+  .arch-box {
+    border: 0.6pt solid #99f6e4;
+    background: #f0fdfa;
+    border-radius: 3mm;
+    padding: 5mm 4mm;
+    text-align: center;
+  }
+  .arch-box .t { font-family: Georgia, serif; font-size: 12pt; }
+  .arch-box .s { font-size: 7.5pt; color: var(--muted); margin-top: 1.5mm; line-height: 1.4; }
+  .arch-arrow { text-align: center; color: var(--brand); font-size: 14pt; }
+
+  .model-row {
+    display: grid;
+    grid-template-columns: 30mm 1fr;
+    gap: 3mm;
+    padding: 2.2mm 0;
+    border-bottom: 0.4pt solid var(--line);
+    font-size: 8.4pt;
+  }
+  .model-row .m { font-weight: 700; color: var(--brand); font-family: Consolas, monospace; font-size: 8pt; }
+
+  .flow { display: flex; gap: 2.5mm; }
+  .flow-step {
+    flex: 1;
+    border: 0.5pt solid var(--line);
+    border-radius: 2.5mm;
+    background: #fff;
+    padding: 3mm 3.2mm;
+  }
+  .flow-step .n { font-family: Georgia, serif; font-size: 14pt; color: var(--brand); line-height: 1; }
+  .flow-step .l { font-size: 7.9pt; font-weight: 700; margin-top: 1.6mm; }
+  .flow-step .d { font-size: 7pt; color: var(--muted); line-height: 1.4; margin-top: 1mm; }
+
+  .api-col { font-size: 8pt; }
+  .api-item {
+    display: grid;
+    grid-template-columns: 13mm 1fr;
+    gap: 2mm;
+    padding: 1.35mm 0;
+    border-bottom: 0.4pt solid #eef2f6;
+    line-height: 1.35;
+  }
+  .api-item code { font-family: Consolas, monospace; font-size: 7.4pt; color: #0f172a; }
+  .verb {
+    font-size: 6.3pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 1mm;
+    padding: 0.55mm 0;
+    text-align: center;
+    color: #fff;
+  }
+  .get { background: #0d9488; }
+  .post { background: #2563eb; }
+  .put { background: #b45309; }
+  .patch { background: #7c3aed; }
+  .del { background: #be123c; }
+
+  .callout {
+    background: var(--sand);
+    border-left: 2pt solid var(--brand);
+    border-radius: 0 2mm 2mm 0;
+    padding: 4mm 5mm;
+    font-size: 9pt;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .callout b { color: var(--ink); }
+
+  code.inline {
+    font-family: Consolas, monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    border-radius: 1mm;
+    padding: 0.4mm 1.4mm;
+  }
+
+  .steps { counter-reset: step; }
+  .step {
+    position: relative;
+    padding-left: 11mm;
+    margin-bottom: 4.2mm;
+    min-height: 7mm;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7mm;
+    height: 7mm;
+    border-radius: 50%;
+    background: var(--deep);
+    color: #f7f4ef;
+    font-size: 8.5pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step .st { font-weight: 700; font-size: 9.6pt; }
+  .step .sd { font-size: 8.6pt; color: #475569; line-height: 1.5; margin-top: 0.8mm; }
+
+  .closing {
+    background: linear-gradient(150deg, #042f2e, #0f766e);
+    color: #f7f4ef;
+    padding: 0;
+  }
+  .closing .inner { padding: 24mm 20mm; height: 100%; display: flex; flex-direction: column; }
+  .closing h2 { font-size: 30pt; line-height: 1.12; }
+  .closing p { font-size: 10pt; line-height: 1.7; color: #d7ece8; margin-top: 6mm; max-width: 140mm; }
+  .closing .links { margin-top: 10mm; font-size: 9pt; line-height: 1.9; color: #ccfbf1; }
+  .closing .links b { color: #fff; }
+
+  .two-col-api { column-count: 2; column-gap: 7mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="mark">S</div>
+    <p class="eyebrow">Full Stack Web Development · Capstone Project</p>
+    <h1>ShopNest</h1>
+    <p class="subtitle">E-Commerce &amp; Order Management System</p>
+    <p class="lede">
+      A complete MERN storefront where customers discover products, manage a cart and
+      wishlist, place tracked orders and review their purchases — backed by an admin
+      console for catalog, fulfilment and review moderation.
+    </p>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><div class="label">Author</div><div class="value">dagarsiddhi444-debug</div></div>
+      <div><div class="label">Stack</div><div class="value">React · Node.js · Express · MongoDB</div></div>
+      <div><div class="label">Repository</div><div class="value"><a href="https://github.com/dagarsiddhi444-debug/ecommerce-order-management">github.com/dagarsiddhi444-debug/<br/>ecommerce-order-management</a></div></div>
+      <div><div class="label">Build</div><div class="value">Vite 6 · Tailwind CSS 3 · Mongoose 8</div></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="credential-box">
+      <div>
+        <div class="role">Admin demo account</div>
+        <div class="cred">admin@shopnest.com</div>
+        <div class="cred">Admin@123</div>
+      </div>
+      <div>
+        <div class="role">Customer demo account</div>
+        <div class="cred">demo@shopnest.com</div>
+        <div class="cred">Demo@123</div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>Demo checkout — no real payments are processed</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="page">
+  <div class="page-head">
+    <p class="eyebrow">01 · Overview</p>
+    <h2>Project summary</h2>
+    <p class="desc">ShopNest is a production-style e-commerce application built to demonstrate the full MERN workflow: a React single-page storefront, a REST API with layered validation and authentication, and a MongoDB data model covering catalog, orders and moderated reviews.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:7mm">
+    <div class="stat-card"><div class="num">17</div><div class="cap">Seeded products</div></div>
+    <div class="stat-card"><div class="num">6</div><div class="cap">Categories</div></div>
+    <div class="stat-card"><div class="num">15</div><div class="cap">Captured screens</div></div>
+  </div>
+
+  <p class="body-text">
+    The application addresses both sides of an online store. Shoppers get a responsive
+    catalog with search, category and price filters, sorting and pagination; product pages
+    with stock awareness and approved customer reviews; a persistent server-side cart and
+    wishlist; a validated checkout with a simulated payment step; and an order history with a
+    visual fulfilment timeline. Administrators get a dedicated console with revenue and
+    customer metrics, full product and category CRUD, order status management and a review
+    moderation queue.
+  </p>
+  <p class="body-text">
+    Authentication uses JWTs delivered in httpOnly cookies, so tokens are never exposed to
+    client-side JavaScript. Prices, shipping and stock are always recalculated on the server;
+    the browser never decides what an order costs. Cancelling an order returns its stock to the
+    catalog exactly once, and product rating averages are recalculated whenever a review is
+    approved, hidden or deleted.
+  </p>
+
+  <div class="grid-2" style="margin-top:8mm">
+    <div class="panel">
+      <h3>What the project demonstrates</h3>
+      <ul>
+        <li>Role-based access control for customers and admins</li>
+        <li>Relational-style data modelling across six collections</li>
+        <li>REST API design with consistent error handling</li>
+        <li>Server-side validation and transactional stock updates</li>
+        <li>Responsive UI built with reusable React components</li>
+        <li>Moderation workflow with derived rating aggregates</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Scope boundaries</h3>
+      <ul>
+        <li>Checkout is a demo: no payment gateway or card data</li>
+        <li>Product imagery is URL-based (no file uploads)</li>
+        <li>No email/SMS notifications or password reset</li>
+        <li>Order transitions are driven manually by an admin</li>
+        <li>Single-currency storefront (INR) with flat shipping rules</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:7mm">
+    <b>Quick demo.</b> Run <code class="inline">npm run dev:memory</code> to launch the whole
+    application against a temporary seeded MongoDB — no Atlas account required. For persistent
+    data, add a <code class="inline">MONGO_URI</code> to <code class="inline">server/.env</code>
+    and run <code class="inline">npm run seed</code> followed by <code class="inline">npm run dev</code>.
+  </div>
+
+  <div class="folio"><span>ShopNest — E-Commerce &amp; Order Management System</span><span>02</span></div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="page">
+  <div class="page-head">
+    <p class="eyebrow">02 · Technical design</p>
+    <h2>Architecture &amp; data model</h2>
+    <p class="desc">A single Node service hosts the REST API and, in production, serves the built React bundle. During development Vite proxies <code class="inline">/api</code> to Express so cookies work on localhost without extra configuration.</p>
+  </div>
+
+  <div class="arch">
+    <div class="arch-box">
+      <div class="t">React SPA</div>
+      <div class="s">Vite · React Router<br/>Tailwind CSS · Axios<br/>Auth, cart &amp; wishlist contexts</div>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      <div class="t">Express API</div>
+      <div class="s">REST · JWT httpOnly cookie<br/>Validation · Rate limiting<br/>Helmet · Central error handler</div>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      <div class="t">MongoDB</div>
+      <div class="s">Mongoose schemas<br/>Users · Products · Orders<br/>Cart · Reviews · Categories</div>
+    </div>
+  </div>
+
+  <div style="margin-top:4mm;display:flex;flex-wrap:wrap;gap:2mm">
+    <span class="tag">bcrypt hashing</span>
+    <span class="tag">JWT in httpOnly cookie</span>
+    <span class="tag">Role guard middleware</span>
+    <span class="tag">express-validator</span>
+    <span class="tag">Central error middleware</span>
+    <span class="tag">Atomic stock updates</span>
+  </div>
+
+  <div class="grid-2" style="margin-top:7mm; gap:8mm">
+    <div>
+      <h3 style="font-size:13pt;margin-bottom:2mm">Collections</h3>
+      <div class="model-row"><span class="m">User</span><span>name, email, password hash, role, wishlist, saved addresses</span></div>
+      <div class="model-row"><span class="m">Product</span><span>name, slug, description, brand, price, compare-at price, category, stock, images, featured, hidden flag, rating aggregate</span></div>
+      <div class="model-row"><span class="m">Category</span><span>name, slug, description, derived product count</span></div>
+      <div class="model-row"><span class="m">Cart</span><span>one document per user; product references and quantities</span></div>
+      <div class="model-row"><span class="m">Order</span><span>order number, user, item snapshots, shipping address, totals, payment method/status, status history, timestamps</span></div>
+      <div class="model-row" style="border-bottom:none"><span class="m">Review</span><span>user, product, rating, title, comment, verified-purchase flag, approval state</span></div>
+    </div>
+    <div>
+      <h3 style="font-size:13pt;margin-bottom:2mm">Key design decisions</h3>
+      <div class="panel" style="padding:4mm 4.5mm">
+        <ul>
+          <li><b>Order snapshots.</b> Items copy the product name, image and price at purchase time, so later catalog edits never rewrite history.</li>
+          <li><b>Server-authoritative pricing.</b> Subtotal, shipping and totals are recalculated from the database on every checkout.</li>
+          <li><b>Stock safety.</b> Stock is decremented with conditional updates and restored once on cancellation, guarded by the order status.</li>
+          <li><b>Moderated social proof.</b> Reviews stay private until approved; rating averages are rebuilt from approved reviews only.</li>
+          <li><b>Stateless sessions.</b> The JWT lives in an httpOnly cookie; the API verifies it on every protected request.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13pt;margin:7mm 0 2.5mm">Checkout request lifecycle</h3>
+  <div class="flow">
+    <div class="flow-step"><div class="n">1</div><div class="l">Validate cart</div><div class="d">Items, quantities and stock are checked.</div></div>
+    <div class="flow-step"><div class="n">2</div><div class="l">Re-price</div><div class="d">Subtotal and shipping rebuilt on the server.</div></div>
+    <div class="flow-step"><div class="n">3</div><div class="l">Reserve stock</div><div class="d">Conditional decrement per product.</div></div>
+    <div class="flow-step"><div class="n">4</div><div class="l">Create order</div><div class="d">Items and address snapshotted.</div></div>
+    <div class="flow-step"><div class="n">5</div><div class="l">Clear cart</div><div class="d">Order returned with its timeline.</div></div>
+  </div>
+
+  <div class="folio"><span>ShopNest — E-Commerce &amp; Order Management System</span><span>03</span></div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="page">
+  <div class="page-head">
+    <p class="eyebrow">03 · Features</p>
+    <h2>Requirements coverage</h2>
+    <p class="desc">Every core capstone requirement is implemented end to end, plus the optional reviews and ratings module.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:34%">Capstone requirement</th><th>Implementation in ShopNest</th><th style="width:12%">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong">User authentication</td>
+        <td>Register, login, logout, session restore, profile update, password change, saved addresses. Passwords hashed with bcrypt; JWT stored in an httpOnly cookie; admin role enforced by middleware.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Product &amp; category management</td>
+        <td>Full admin CRUD for products and categories, featured and hidden flags, stock editing, category product counts, deletion guard for non-empty categories, and automatic slug generation.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Search &amp; filters</td>
+        <td>Text search across name, description and brand; category and price-range filters; sorting by newest, price, rating and name; paginated results.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Cart &amp; wishlist</td>
+        <td>Server-side cart with quantity updates, removal and stock validation; persistent wishlist with one-click toggle and move-to-cart.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Orders &amp; history</td>
+        <td>Validated checkout from the cart, unique order numbers, shipping rules, demo payment methods, order history, order detail, status timeline and customer cancellation.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Admin product &amp; order management</td>
+        <td>Dashboard metrics, recent orders, low-stock alerts, product/category consoles, all-orders table with search and status filters, and fulfilment transitions with stock effects.</td>
+        <td class="check">Complete</td>
+      </tr>
+      <tr>
+        <td class="strong">Optional: reviews &amp; ratings</td>
+        <td>One review per user per product, star ratings, optional title, admin approval queue, verified-purchase badges, rating distribution and automatic average recalculation.</td>
+        <td class="check">Complete</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:7mm">
+    <div class="panel">
+      <h3>Customer journey</h3>
+      <ul>
+        <li>Browse categories or search the catalog</li>
+        <li>Filter and sort, then open a product</li>
+        <li>Add to cart or save to the wishlist</li>
+        <li>Adjust quantities and review the summary</li>
+        <li>Checkout with a saved or new address</li>
+        <li>Track fulfilment and cancel while pending</li>
+        <li>Review a delivered purchase</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Business rules</h3>
+      <ul>
+        <li>Free shipping over ₹999, otherwise ₹49</li>
+        <li>COD leaves payment pending; demo card marks it paid</li>
+        <li>Only pending orders can be cancelled by customers</li>
+        <li>Delivered and cancelled orders are terminal states</li>
+        <li>One review per customer per product</li>
+        <li>Reviews require approval before publishing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="folio"><span>ShopNest — E-Commerce &amp; Order Management System</span><span>04</span></div>
+</section>
+
+<!-- ============ CUSTOMER SCREENS ============ -->
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Home</h2>
+    <p class="desc">A calm, editorial storefront introduces the brand, surfaces category navigation and promotes featured products with live rating summaries.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/01-home.jpg" alt="ShopNest home page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Hero</b>Clear value proposition with primary and secondary calls to action.</div>
+    <div class="note"><b>Categories</b>Live counts pulled from the catalog API.</div>
+    <div class="note"><b>Featured picks</b>Curated products with pricing, discounts and ratings.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>05</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Shop &amp; search</h2>
+    <p class="desc">The catalog page combines keyword search, category filters, a price range and sorting — all reflected in the URL so results can be shared.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/02-shop.jpg" alt="Shop page with filters" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Filter panel</b>Category checkboxes and price bounds narrow the grid instantly.</div>
+    <div class="note"><b>Sorting</b>Newest, price, rating and name ordering handled by the API.</div>
+    <div class="note"><b>Responsive grid</b>Product cards adapt from mobile to desktop.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>06</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Product detail</h2>
+    <p class="desc">A focused purchase page with imagery, discount and stock information, quantity selection, wishlist access and the full review section.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/03-product-detail.jpg" alt="Product detail page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Buy box</b>Price, stock state, quantity and add-to-cart in one place.</div>
+    <div class="note"><b>Reviews</b>Average score, distribution and approved comments.</div>
+    <div class="note"><b>Related products</b>More items from the same category.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>07</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Sign in</h2>
+    <p class="desc">A minimal authentication screen with inline validation, password visibility control and one-click demo credentials for reviewers.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/04-login.jpg" alt="Login page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Cookie session</b>Successful login sets an httpOnly JWT cookie.</div>
+    <div class="note"><b>Demo shortcut</b>Fills the customer account for quick evaluation.</div>
+    <div class="note"><b>Safe errors</b>Invalid credentials return a generic message.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>08</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Shopping cart</h2>
+    <p class="desc">A persistent server-side cart with live stock hints, quantity controls and an order summary that explains shipping thresholds.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/05-cart.jpg" alt="Shopping cart page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Stock aware</b>Quantities are validated against current inventory.</div>
+    <div class="note"><b>Free-shipping nudge</b>Encourages baskets over ₹999.</div>
+    <div class="note"><b>Server totals</b>The summary is recalculated by the API.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>09</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Checkout</h2>
+    <p class="desc">A single-page checkout with saved addresses, contact fields and two clearly labelled demo payment options. No card details are collected.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/06-checkout.jpg" alt="Checkout page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Saved addresses</b>One click fills the shipping form.</div>
+    <div class="note"><b>Demo payments</b>Cash on delivery or a simulated card.</div>
+    <div class="note"><b>Validated</b>Required fields and formats checked server-side.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>10</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Order history</h2>
+    <p class="desc">Customers see every order with its number, date, item count, total and current status, filtered to their own account.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/07-orders.jpg" alt="Order history page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Scoped queries</b>Users can only fetch their own orders.</div>
+    <div class="note"><b>Status badges</b>Colour-coded fulfilment states.</div>
+    <div class="note"><b>Direct detail</b>Open any order for the full timeline.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>11</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Order detail</h2>
+    <p class="desc">A complete order record: items, delivery address, payment state, cost breakdown and a vertical timeline of fulfilment events.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/08-order-detail.jpg" alt="Order detail page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Timeline</b>Every status change is timestamped.</div>
+    <div class="note"><b>Snapshot pricing</b>Items keep their purchase-time price.</div>
+    <div class="note"><b>Cancel</b>Available only while the order is pending.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>12</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Wishlist</h2>
+    <p class="desc">Saved products persist to the user account and can be moved into the cart or removed in a single click.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/09-wishlist.jpg" alt="Wishlist page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Account-bound</b>Saved on the user document, not the browser.</div>
+    <div class="note"><b>Stock visibility</b>Unavailable items are clearly marked.</div>
+    <div class="note"><b>Quick move</b>Add to cart without leaving the page.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>13</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">04 · Customer experience</p>
+    <h2>Profile &amp; addresses</h2>
+    <p class="desc">Customers manage their identity, password and delivery addresses from a single account screen.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/10-profile.jpg" alt="Profile page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Account details</b>Name and email updates with validation.</div>
+    <div class="note"><b>Password change</b>Current password required before update.</div>
+    <div class="note"><b>Saved addresses</b>Add or remove addresses used at checkout.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Customer experience</span><span>14</span></div>
+</section>
+
+<!-- ============ ADMIN SCREENS ============ -->
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">05 · Admin console</p>
+    <h2>Dashboard</h2>
+    <p class="desc">An operational overview: revenue excluding cancellations, order counts, active products, registered customers, recent orders and low-stock alerts.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/11-admin-dashboard.jpg" alt="Admin dashboard" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Revenue</b>Aggregated from non-cancelled orders.</div>
+    <div class="note"><b>Attention needed</b>Pending orders and low stock surfaced first.</div>
+    <div class="note"><b>Shortcuts</b>Jump straight to products or order management.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Admin console</span><span>15</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">05 · Admin console</p>
+    <h2>Product management</h2>
+    <p class="desc">A dense catalog table with pricing, stock, flags, ratings and visibility, plus a modal editor for creating and updating products.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/12-admin-products.jpg" alt="Admin products page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Full CRUD</b>Create, edit, hide or delete products.</div>
+    <div class="note"><b>Inventory</b>Stock and discount pricing editable inline.</div>
+    <div class="note"><b>Guard rails</b>Deletion confirms and protected routes apply.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Admin console</span><span>16</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">05 · Admin console</p>
+    <h2>Category management</h2>
+    <p class="desc">Categories are created and edited in a compact modal, with product counts and a deletion guard for categories still in use.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/13-admin-categories.jpg" alt="Admin categories page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Slugs</b>Generated automatically and kept unique.</div>
+    <div class="note"><b>Counts</b>Shows how many products each category holds.</div>
+    <div class="note"><b>Safe delete</b>Non-empty categories cannot be removed.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Admin console</span><span>17</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">05 · Admin console</p>
+    <h2>Order fulfilment</h2>
+    <p class="desc">Every order with customer, date, item count, total, payment state and a status selector. Moving to cancelled returns stock to the catalog.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/14-admin-orders.jpg" alt="Admin orders page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Workflow</b>Pending → Processing → Shipped → Delivered.</div>
+    <div class="note"><b>Search &amp; filter</b>Find by order number, name or email.</div>
+    <div class="note"><b>Terminal states</b>Delivered and cancelled cannot be reverted.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Admin console</span><span>18</span></div>
+</section>
+
+<section class="page shot-page">
+  <div class="page-head">
+    <p class="eyebrow">05 · Admin console</p>
+    <h2>Review moderation</h2>
+    <p class="desc">Pending, approved and all-review tabs with customer context, star ratings, verified-purchase badges and one-click approve, hide or delete actions.</p>
+  </div>
+  <div class="shot-frame"><img src="screenshots/15-admin-reviews.jpg" alt="Admin reviews page" /></div>
+  <div class="shot-notes">
+    <div class="note"><b>Approval queue</b>New reviews stay hidden until approved.</div>
+    <div class="note"><b>Ratings</b>Averages recalculate after every action.</div>
+    <div class="note"><b>Context</b>Product, author and purchase verification shown.</div>
+  </div>
+  <div class="folio"><span>ShopNest — Admin console</span><span>19</span></div>
+</section>
+
+<!-- ============ API ============ -->
+<section class="page">
+  <div class="page-head">
+    <p class="eyebrow">06 · API reference</p>
+    <h2>REST endpoints</h2>
+    <p class="desc">All endpoints are mounted under <code class="inline">/api</code>. Protected routes require the auth cookie; admin routes additionally require the <code class="inline">admin</code> role.</p>
+  </div>
+
+  <div class="grid-2" style="gap:8mm">
+    <div class="api-col">
+      <h3 style="font-size:11pt;margin-bottom:2mm">Authentication</h3>
+      <div class="api-item"><span class="verb post">POST</span><code>/auth/register</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/auth/login</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/auth/logout</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/auth/me</code></div>
+      <div class="api-item"><span class="verb put">PUT</span><code>/auth/profile</code></div>
+      <div class="api-item"><span class="verb put">PUT</span><code>/auth/password</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/auth/addresses</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/auth/addresses/:id</code></div>
+
+      <h3 style="font-size:11pt;margin:4mm 0 2mm">Catalog</h3>
+      <div class="api-item"><span class="verb get">GET</span><code>/products</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/products/:id</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/products/admin/all</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/products</code></div>
+      <div class="api-item"><span class="verb put">PUT</span><code>/products/:id</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/products/:id</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/categories</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/categories</code></div>
+      <div class="api-item"><span class="verb put">PUT</span><code>/categories/:id</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/categories/:id</code></div>
+    </div>
+
+    <div class="api-col">
+      <h3 style="font-size:11pt;margin:0 0 2mm">Cart &amp; wishlist</h3>
+      <div class="api-item"><span class="verb get">GET</span><code>/cart</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/cart</code></div>
+      <div class="api-item"><span class="verb patch">PATCH</span><code>/cart/:productId</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/cart/:productId</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/cart</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/wishlist</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/wishlist/:productId</code></div>
+
+      <h3 style="font-size:11pt;margin:4mm 0 2mm">Orders</h3>
+      <div class="api-item"><span class="verb post">POST</span><code>/orders</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/orders/mine</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/orders/:id</code></div>
+      <div class="api-item"><span class="verb patch">PATCH</span><code>/orders/:id/cancel</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/admin/orders</code></div>
+      <div class="api-item"><span class="verb patch">PATCH</span><code>/admin/orders/:id/status</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/admin/stats</code></div>
+
+      <h3 style="font-size:11pt;margin:4mm 0 2mm">Reviews</h3>
+      <div class="api-item"><span class="verb get">GET</span><code>/products/:id/reviews</code></div>
+      <div class="api-item"><span class="verb post">POST</span><code>/products/:id/reviews</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/reviews/mine/:productId</code></div>
+      <div class="api-item"><span class="verb put">PUT</span><code>/reviews/:id</code></div>
+      <div class="api-item"><span class="verb del">DEL</span><code>/reviews/:id</code></div>
+      <div class="api-item"><span class="verb get">GET</span><code>/reviews/admin</code></div>
+      <div class="api-item"><span class="verb patch">PATCH</span><code>/reviews/admin/:id/approve</code></div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:5mm">
+    <b>Error handling.</b> Controllers throw errors carrying an HTTP status; a single error
+    middleware normalises validation failures, duplicate keys, missing documents and unexpected
+    exceptions into a consistent <code class="inline">{ message }</code> JSON response.
+  </div>
+
+  <div class="folio"><span>ShopNest — API reference</span><span>20</span></div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section class="page">
+  <div class="page-head">
+    <p class="eyebrow">07 · Setup</p>
+    <h2>Running the project</h2>
+    <p class="desc">The repository includes everything needed to run locally, seed demo data and produce a production build.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="st">Install dependencies</div>
+      <div class="sd">From the project root run <code class="inline">npm run install:all</code> to install the root, server and client packages.</div>
+    </div>
+    <div class="step">
+      <div class="st">Start with the temporary in-memory database</div>
+      <div class="sd">Run <code class="inline">npm run dev:memory</code>. This seeds a temporary MongoDB, starts the API and launches Vite. Data resets on exit. This is the fastest way to review the demo.</div>
+    </div>
+    <div class="step">
+      <div class="st">Or configure MongoDB Atlas</div>
+      <div class="sd">Create a free M0 cluster, add a database user and your IP, then copy the connection string into <code class="inline">server/.env</code> as <code class="inline">MONGO_URI</code>. Set a long random <code class="inline">JWT_SECRET</code> too.</div>
+    </div>
+    <div class="step">
+      <div class="st">Seed and run</div>
+      <div class="sd">Run <code class="inline">npm run seed</code> once, then <code class="inline">npm run dev</code>. The storefront is at <code class="inline">localhost:5173</code> and the API at <code class="inline">localhost:5000/api</code>.</div>
+    </div>
+    <div class="step">
+      <div class="st">Build for production</div>
+      <div class="sd">Run <code class="inline">npm run build</code> and <code class="inline">npm start</code>. Express serves <code class="inline">client/dist</code> and the SPA fallback from a single service.</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:6mm">
+    <div class="panel">
+      <h3>Verification performed</h3>
+      <ul>
+        <li>Production build completes without errors</li>
+        <li>15-step API smoke test passes end to end</li>
+        <li>Seed check: 17 products, 6 categories, 4 users, 9 reviews, 3 orders</li>
+        <li>Browser walkthrough: login → cart → checkout → order → admin</li>
+        <li><code class="inline">npm audit --omit=dev</code>: 0 vulnerabilities</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Environment variables</h3>
+      <ul>
+        <li><code class="inline">MONGO_URI</code> — Atlas connection string</li>
+        <li><code class="inline">JWT_SECRET</code> — long random signing secret</li>
+        <li><code class="inline">PORT</code> — API port (default 5000)</li>
+        <li><code class="inline">CLIENT_URL</code> — allowed frontend origin(s)</li>
+        <li><code class="inline">NODE_ENV</code> — development or production</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:6mm">
+    <b>Deployment.</b> The project deploys as one Node service on Render or Railway:
+    build with <code class="inline">npm run install:all &amp;&amp; npm run build</code>, start with
+    <code class="inline">npm start</code>, and provide the environment variables above.
+    <code class="inline">server/.env</code> is git-ignored; only the example file is committed.
+  </div>
+
+  <div class="folio"><span>ShopNest — Setup</span><span>21</span></div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="page closing">
+  <div class="inner">
+    <p class="eyebrow" style="color:#99f6e4">08 · Conclusion</p>
+    <h2 style="margin-top:4mm">A complete storefront,<br/>from browse to fulfilment.</h2>
+    <p>
+      ShopNest brings the full commerce loop together in one codebase: a considered customer
+      experience, a secure and validated API, and an admin console that can actually run the
+      store. It was tested end to end — from registration and cart management through checkout,
+      fulfilment, cancellation and moderated reviews.
+    </p>
+    <p>
+      The next natural extensions are real payment integration, image uploads with cloud storage,
+      transactional email, automated order notifications and a browser-based end-to-end test suite.
+    </p>
+    <div class="links">
+      <div><b>Repository</b> &nbsp; github.com/dagarsiddhi444-debug/ecommerce-order-management</div>
+      <div><b>Stack</b> &nbsp; React 19 · Vite 6 · Tailwind 3 · Express 4 · MongoDB · Mongoose 8</div>
+      <div><b>Demo</b> &nbsp; admin@shopnest.com / Admin@123 &nbsp;·&nbsp; demo@shopnest.com / Demo@123</div>
+    </div>
+    <div style="flex:1"></div>
+    <div style="border-top:0.5pt solid rgba(204,251,241,0.35);padding-top:5mm;font-size:8.5pt;color:#a7c9c4;display:flex;justify-content:space-between">
+      <span>ShopNest — E-Commerce &amp; Order Management System</span>
+      <span>Capstone Project · December 2026</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
